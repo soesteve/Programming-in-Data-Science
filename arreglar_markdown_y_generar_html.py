@@ -7,11 +7,15 @@ import subprocess
 from pathlib import Path
 from bs4 import BeautifulSoup
 
+import re
+
 CARPETA = Path(".")
 
 notebooks_corregidos = 0
 html_generados = 0
 celdas_corregidas = 0
+
+
 
 
 def anadir_indice_numerado(html_path):
@@ -27,30 +31,27 @@ def anadir_indice_numerado(html_path):
     if not encabezados:
         return
 
-    # ----- Crear la caja del índice -----
-
+    # Crear la caja del índice
     toc = soup.new_tag("div", attrs={"class": "tabla-contenidos"})
 
     titulo = soup.new_tag("h2")
     titulo.string = "Índice"
     toc.append(titulo)
 
+    # Lista raíz
     ol_raiz = soup.new_tag("ol")
     toc.append(ol_raiz)
 
-    # Contadores de numeración
     contadores = [0, 0, 0, 0]
-
-    # Pila de listas ordenadas
     pila_ol = [ol_raiz]
-    ultimo_li = None
+    ultimo_li = [None, None, None, None]
 
     for h in encabezados:
 
-        nivel = int(h.name[1])
-
         if not h.get("id"):
             continue
+
+        nivel = int(h.name[1])
 
         # Actualizar contadores
         contadores[nivel - 1] += 1
@@ -58,14 +59,21 @@ def anadir_indice_numerado(html_path):
         for i in range(nivel, 4):
             contadores[i] = 0
 
-        numero = ".".join(str(x) for x in contadores[:nivel] if x)
+        numero = ".".join(
+            str(x) for x in contadores[:nivel] if x
+        )
 
-        texto = h.get_text(" ", strip=True).replace("¶", "").strip()
+        texto = h.get_text(" ", strip=True)
+        texto = texto.replace("¶", "").strip()
+
+        # Eliminar numeración anterior
+        texto = re.sub(r"^\d+(\.\d+)*\s+", "", texto)
 
         # Numerar el encabezado
         h.clear()
         h.append(f"{numero} {texto}")
 
+        # Añadir enlace de anclaje
         enlace = soup.new_tag(
             "a",
             attrs={
@@ -76,15 +84,18 @@ def anadir_indice_numerado(html_path):
         enlace.string = "¶"
         h.append(enlace)
 
-        # Ajustar la pila según el nivel
+        # Ajustar nivel de la lista
         while len(pila_ol) > nivel:
             pila_ol.pop()
 
         while len(pila_ol) < nivel:
-            if ultimo_li is None:
+            padre = ultimo_li[len(pila_ol) - 1]
+
+            if padre is None:
                 break
+
             nuevo_ol = soup.new_tag("ol")
-            ultimo_li.append(nuevo_ol)
+            padre.append(nuevo_ol)
             pila_ol.append(nuevo_ol)
 
         # Crear elemento del índice
@@ -94,41 +105,36 @@ def anadir_indice_numerado(html_path):
         a.string = f"{numero} {texto}"
 
         li.append(a)
-
         pila_ol[-1].append(li)
 
-        ultimo_li = li
+        ultimo_li[nivel - 1] = li
 
-    # Eliminar listas vacías
-    for ol in toc.find_all("ol"):
-        if not ol.find_all("li", recursive=False):
-            ol.decompose()
-
-    # Insertar al principio del documento
+    # Insertar índice al principio
     main.insert(0, toc)
 
     # Estilos
     style = soup.new_tag("style")
     style.string = """
-    .tabla-contenidos{
-        background:#f8f9fa;
-        border:1px solid #ddd;
-        border-radius:8px;
-        padding:20px;
-        margin-bottom:30px;
+    .tabla-contenidos {
+        background: #f8f9fa;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 30px;
     }
 
-    .tabla-contenidos ol{
-        margin-left:20px;
+    .tabla-contenidos ol {
+        list-style: none;
+        margin-left: 20px;
     }
 
-    .tabla-contenidos a{
-        text-decoration:none;
-        color:#0b57d0;
+    .tabla-contenidos a {
+        text-decoration: none;
+        color: #0b57d0;
     }
 
-    .tabla-contenidos a:hover{
-        text-decoration:underline;
+    .tabla-contenidos a:hover {
+        text-decoration: underline;
     }
     """
 

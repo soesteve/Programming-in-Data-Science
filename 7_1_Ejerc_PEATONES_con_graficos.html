@@ -3,7 +3,7 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>7_Ejerc_PEATONES_con_graficos</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>7_1_Ejerc_PEATONES_con_graficos</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7508,35 +7508,36 @@ a.anchor-link {
   }
 </style>
 <!-- End of mermaid configuration --><style>
-    .tabla-contenidos{
-        background:#f8f9fa;
-        border:1px solid #ddd;
-        border-radius:8px;
-        padding:20px;
-        margin-bottom:30px;
+    .tabla-contenidos {
+        background: #f8f9fa;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 30px;
     }
 
-    .tabla-contenidos ol{
-        margin-left:20px;
+    .tabla-contenidos ol {
+        list-style: none;
+        margin-left: 20px;
     }
 
-    .tabla-contenidos a{
-        text-decoration:none;
-        color:#0b57d0;
+    .tabla-contenidos a {
+        text-decoration: none;
+        color: #0b57d0;
     }
 
-    .tabla-contenidos a:hover{
-        text-decoration:underline;
+    .tabla-contenidos a:hover {
+        text-decoration: underline;
     }
     </style></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
-<main><div class="tabla-contenidos"><h2>Índice</h2><ol><li><a href="#Tema-7.-Ejercicio-de-los-peatones-en-la-pandemia-con-visualizaciones">1 Tema 7. Ejercicio de los peatones en la pandemia con visualizaciones</a><ol><li><a href="#Carga-de-datos-y-exploraci%C3%B3n-del-dataframe">1.1 Carga de datos y exploración del dataframe</a></li><li><a href="#Analizar-y-transformar-los-tipos-de-datos">1.2 Analizar y transformar los tipos de datos</a><ol><li><a href="#Fechas">1.2.1 Fechas</a></li><li><a href="#Horas">1.2.2 Horas</a></li></ol></li><li><a href="#Seleccionar-ciertas-columnas-de-la-tabla,-las-que-me-interesan">1.3 Seleccionar ciertas columnas de la tabla, las que me interesan</a></li><li><a href="#Cambiar-el-nombre-de-la-columna-NOMBRE_VIALpor-DIRECCI%C3%93N.">1.4 Cambiar el nombre de la columna NOMBRE_VIAL por DIRECCIÓN .</a></li><li><a href="#Calcular-el-total-de-peatones-por-d%C3%ADa-de-la-semana">1.5 Calcular el total de peatones por día de la semana</a><ol><li><a href="#Gr%C3%A1fico-bar:-total-de-peatones-por-d%C3%ADa-de-la-semana">1.5.1 Gráfico bar: total de peatones por día de la semana</a></li><li><a href="#Gr%C3%A1fico-plot:-total-de-peatones-por-d%C3%ADa-de-la-semana">1.5.2 Gráfico plot: total de peatones por día de la semana</a></li><li><a href="#Gr%C3%A1fico-scatter:-total-de-peatones-por-d%C3%ADa-de-la-semana">1.5.3 Gráfico scatter: total de peatones por día de la semana</a></li></ol></li><li><a href="#Crear-un-DataFrame-con-el-distrito-Centro">1.6 Crear un DataFrame con el distrito Centro</a><ol><li><a href="#Gr%C3%A1ficos-plot-y-scatter:-DataFrame-del-distrito-Centro">1.6.1 Gráficos plot y scatter: DataFrame del distrito Centro</a></li><li><a href="#Gr%C3%A1fico-bar:-DataFrame-del-distrito-Centro">1.6.2 Gráfico bar: DataFrame del distrito Centro</a></li><li><a href="#Gr%C3%A1fico-hist:-DataFrame-del-distrito-Centro">1.6.3 Gráfico hist: DataFrame del distrito Centro</a></li><li><a href="#Gr%C3%A1fico-boxplot:-DataFrame-del-distrito-Centro">1.6.4 Gráfico boxplot: DataFrame del distrito Centro</a></li></ol></li><li><a href="#Peatones-de-Madrid-a-las-23:00">1.7 Peatones de Madrid a las 23:00</a><ol><li><a href="#Gr%C3%A1fico-plot,-bar,-scatter:-Peatones-en-Madrid-a-las-23:00">1.7.1 Gráfico plot, bar, scatter: Peatones en Madrid a las 23:00</a></li><li><a href="#Gr%C3%A1fico-hist:-Peatones-en-Madrid-a-las-23:00">1.7.2 Gráfico hist: Peatones en Madrid a las 23:00</a></li><li><a href="#Gr%C3%A1fico-barh:-Peatones-en-Madrid-a-las-23:00-por-distrito">1.7.3 Gráfico barh: Peatones en Madrid a las 23:00 por distrito</a></li><li><a href="#Gr%C3%A1fico-pie:-Peatones-en-Madrid-a-las-23:00-por-distrito">1.7.4 Gráfico pie: Peatones en Madrid a las 23:00 por distrito</a></li></ol></li><li><a href="#Peatones-en-el-Centro-a-las-23:00">1.8 Peatones en el Centro a las 23:00</a><ol><li><a href="#Gr%C3%A1fico-barh:-Peatones-en-el-Centro-a-las-23:00,-calles-m%C3%A1s-transitadas">1.8.1 Gráfico barh: Peatones en el Centro a las 23:00, calles más transitadas</a></li></ol></li><li><a href="#Total-de-peatones-de-Madrid-por-mes">1.9 Total de peatones de Madrid por mes</a><ol><li><a href="#Gr%C3%A1fico-plot,-bar,-scatter:-Total-de-peatones-de-Madrid-por-mes">1.9.1 Gráfico plot, bar, scatter: Total de peatones de Madrid por mes</a></li><li><a href="#Gr%C3%A1fico-plot-y-scatter-(n):-Total-de-peatones-de-Madrid-por-mes,-desglosado-en-distritos">1.9.2 Gráfico plot y scatter (n): Total de peatones de Madrid por mes, desglosado en distritos</a></li></ol></li><li><a href="#Calcular-el-total-de-peatones-en-una-fecha-concreta-y-por-distrito">1.10 Calcular el total de peatones en una fecha concreta y por distrito</a><ol><li><a href="#Gr%C3%A1fico-barh:-N%C3%BAmero-de-peatones-por-distrito-el-15-de-marzo">1.10.1 Gráfico barh: Número de peatones por distrito el 15 de marzo</a></li><li><a href="#Gr%C3%A1fico-pie:-N%C3%BAmero-de-peatones-por-distrito-el-15-de-marzo">1.10.2 Gráfico pie: Número de peatones por distrito el 15 de marzo</a></li></ol></li><li><a href="#Las-10-calles-con-m%C3%A1s-peatones">1.11 Las 10 calles con más peatones</a><ol><li><a href="#Gr%C3%A1fico:-las-10-calles-con-m%C3%A1s-peatones">1.11.1 Gráfico: las 10 calles con más peatones</a></li></ol></li><li><a href="#%C2%BFA-qu%C3%A9-hora-hay-m%C3%A1s-peatones?">1.12 ¿A qué hora hay más peatones?</a><ol><li><a href="#Gr%C3%A1fico:-total-de-peatones-registrado-por-hora-del-d%C3%ADa">1.12.1 Gráfico: total de peatones registrado por hora del día</a></li></ol></li></ol></li></ol></div>
+<main><div class="tabla-contenidos"><h2>Índice</h2><ol><li><a href="#Ejercicio-de-los-peatones-en-la-pandemia-con-visualizaciones">1 Ejercicio de los peatones en la pandemia con visualizaciones</a><ol><li><a href="#Carga-de-datos-y-exploraci%C3%B3n-del-dataframe">1.1 Carga de datos y exploración del dataframe</a></li><li><a href="#Analizar-y-transformar-los-tipos-de-datos">1.2 Analizar y transformar los tipos de datos</a><ol><li><a href="#Fechas">1.2.1 Fechas</a></li><li><a href="#Horas">1.2.2 Horas</a></li></ol></li><li><a href="#Seleccionar-ciertas-columnas-de-la-tabla,-las-que-me-interesan">1.3 Seleccionar ciertas columnas de la tabla, las que me interesan</a></li><li><a href="#Cambiar-el-nombre-de-la-columna-NOMBRE_VIALpor-DIRECCI%C3%93N.">1.4 Cambiar el nombre de la columna NOMBRE_VIAL por DIRECCIÓN .</a></li><li><a href="#Calcular-el-total-de-peatones-por-d%C3%ADa-de-la-semana">1.5 Calcular el total de peatones por día de la semana</a><ol><li><a href="#Gr%C3%A1fico-bar:-total-de-peatones-por-d%C3%ADa-de-la-semana">1.5.1 Gráfico bar: total de peatones por día de la semana</a></li><li><a href="#Gr%C3%A1fico-plot:-total-de-peatones-por-d%C3%ADa-de-la-semana">1.5.2 Gráfico plot: total de peatones por día de la semana</a></li><li><a href="#Gr%C3%A1fico-scatter:-total-de-peatones-por-d%C3%ADa-de-la-semana">1.5.3 Gráfico scatter: total de peatones por día de la semana</a></li></ol></li><li><a href="#Crear-un-DataFrame-con-el-distrito-Centro">1.6 Crear un DataFrame con el distrito Centro</a><ol><li><a href="#Gr%C3%A1ficos-plot-y-scatter:-DataFrame-del-distrito-Centro">1.6.1 Gráficos plot y scatter: DataFrame del distrito Centro</a></li><li><a href="#Gr%C3%A1fico-bar:-DataFrame-del-distrito-Centro">1.6.2 Gráfico bar: DataFrame del distrito Centro</a></li><li><a href="#Gr%C3%A1fico-hist:-DataFrame-del-distrito-Centro">1.6.3 Gráfico hist: DataFrame del distrito Centro</a></li><li><a href="#Gr%C3%A1fico-boxplot:-DataFrame-del-distrito-Centro">1.6.4 Gráfico boxplot: DataFrame del distrito Centro</a></li></ol></li><li><a href="#Peatones-de-Madrid-a-las-23:00">1.7 Peatones de Madrid a las 23:00</a><ol><li><a href="#Gr%C3%A1fico-plot,-bar,-scatter:-Peatones-en-Madrid-a-las-23:00">1.7.1 Gráfico plot, bar, scatter: Peatones en Madrid a las 23:00</a></li><li><a href="#Gr%C3%A1fico-hist:-Peatones-en-Madrid-a-las-23:00">1.7.2 Gráfico hist: Peatones en Madrid a las 23:00</a></li><li><a href="#Gr%C3%A1fico-barh:-Peatones-en-Madrid-a-las-23:00-por-distrito">1.7.3 Gráfico barh: Peatones en Madrid a las 23:00 por distrito</a></li><li><a href="#Gr%C3%A1fico-pie:-Peatones-en-Madrid-a-las-23:00-por-distrito">1.7.4 Gráfico pie: Peatones en Madrid a las 23:00 por distrito</a></li></ol></li><li><a href="#Peatones-en-el-Centro-a-las-23:00">1.8 Peatones en el Centro a las 23:00</a><ol><li><a href="#Gr%C3%A1fico-barh:-Peatones-en-el-Centro-a-las-23:00,-calles-m%C3%A1s-transitadas">1.8.1 Gráfico barh: Peatones en el Centro a las 23:00, calles más transitadas</a></li></ol></li><li><a href="#Total-de-peatones-de-Madrid-por-mes">1.9 Total de peatones de Madrid por mes</a><ol><li><a href="#Gr%C3%A1fico-plot,-bar,-scatter:-Total-de-peatones-de-Madrid-por-mes">1.9.1 Gráfico plot, bar, scatter: Total de peatones de Madrid por mes</a></li><li><a href="#Gr%C3%A1fico-plot-y-scatter-(n):-Total-de-peatones-de-Madrid-por-mes,-desglosado-en-distritos">1.9.2 Gráfico plot y scatter (n): Total de peatones de Madrid por mes, desglosado en distritos</a></li></ol></li><li><a href="#Calcular-el-total-de-peatones-en-una-fecha-concreta-y-por-distrito">1.10 Calcular el total de peatones en una fecha concreta y por distrito</a><ol><li><a href="#Gr%C3%A1fico-barh:-N%C3%BAmero-de-peatones-por-distrito-el-15-de-marzo">1.10.1 Gráfico barh: Número de peatones por distrito el 15 de marzo</a></li><li><a href="#Gr%C3%A1fico-pie:-N%C3%BAmero-de-peatones-por-distrito-el-15-de-marzo">1.10.2 Gráfico pie: Número de peatones por distrito el 15 de marzo</a></li></ol></li><li><a href="#Las-10-calles-con-m%C3%A1s-peatones">1.11 Las 10 calles con más peatones</a><ol><li><a href="#Gr%C3%A1fico:-las-10-calles-con-m%C3%A1s-peatones">1.11.1 Gráfico: las 10 calles con más peatones</a></li></ol></li><li><a href="#%C2%BFA-qu%C3%A9-hora-hay-m%C3%A1s-peatones?">1.12 ¿A qué hora hay más peatones?</a><ol><li><a href="#Gr%C3%A1fico:-total-de-peatones-registrado-por-hora-del-d%C3%ADa">1.12.1 Gráfico: total de peatones registrado por hora del día</a></li></ol></li></ol></li></ol></div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4fbb12ff-097f-4040-ae74-69f83bd71598">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="Tema-7.-Ejercicio-de-los-peatones-en-la-pandemia-con-visualizaciones">1 Tema 7. Ejercicio de los peatones en la pandemia con visualizaciones<a class="anchor-link" href="#Tema-7.-Ejercicio-de-los-peatones-en-la-pandemia-con-visualizaciones">¶</a></h1><p>En este ejercicio vamos a utilizar incorporar gárficos al ejercicios de peatones hecho en el tema anterior.</p>
+<h1 id="Ejercicio-de-los-peatones-en-la-pandemia-con-visualizaciones">1 Ejercicio de los peatones en la pandemia con visualizaciones<a class="anchor-link" href="#Ejercicio-de-los-peatones-en-la-pandemia-con-visualizaciones">¶</a></h1><p>En este ejercicio vamos a utilizar incorporar gárficos al ejercicios de peatones hecho en el tema anterior.</p>
 <p>Recuerda que trabajamos con el fichero .csv de la página del Portal de Datos Abiertos del Ayuntamiento de Madrid (<a href="https://datos.madrid.es/">https://datos.madrid.es/</a>). Desde dicha página buscamos <code>peatones</code> y nos lleva a <code>Aforos de peatones y bicicletas</code> (<a href="https://datos.madrid.es/dataset/300321-0-aforos-peatones-bicicletas">https://datos.madrid.es/dataset/300321-0-aforos-peatones-bicicletas</a>). Aquí tenemos que descargarnos el fichero csv de peatones correspondiente al año 2020
 <a href="https://datos.madrid.es/dataset/300321-0-aforos-peatones-bicicletas/downloads">https://datos.madrid.es/dataset/300321-0-aforos-peatones-bicicletas/downloads</a>.</p>
 <p>La descripción de cada campo del fichero es:</p>
@@ -9747,7 +9748,7 @@ Name: PEATONES, dtype: int64</pre>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/gz/w9zmh03s61l021wmll3psm_c0000gn/T/ipykernel_4274/3914039379.py:9: MatplotlibDeprecationWarning: The 'labels' parameter of boxplot() has been renamed 'tick_labels' since Matplotlib 3.9; support for the old name will be dropped in 3.11.
+<pre>/var/folders/gz/w9zmh03s61l021wmll3psm_c0000gn/T/ipykernel_2603/3914039379.py:9: MatplotlibDeprecationWarning: The 'labels' parameter of boxplot() has been renamed 'tick_labels' since Matplotlib 3.9; support for the old name will be dropped in 3.11.
   plt.boxplot(valores, labels=distritos)
 </pre>
 </div>

@@ -3,7 +3,7 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>3_Estructuras_de_datos_básicas</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>PEATONES_con_graficos_alumnos</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7508,425 +7508,114 @@ a.anchor-link {
   }
 </style>
 <!-- End of mermaid configuration --><style>
-    .tabla-contenidos{
-        background:#f8f9fa;
-        border:1px solid #ddd;
-        border-radius:8px;
-        padding:20px;
-        margin-bottom:30px;
+    .tabla-contenidos {
+        background: #f8f9fa;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 30px;
     }
 
-    .tabla-contenidos ol{
-        margin-left:20px;
+    .tabla-contenidos ol {
+        list-style: none;
+        margin-left: 20px;
     }
 
-    .tabla-contenidos a{
-        text-decoration:none;
-        color:#0b57d0;
+    .tabla-contenidos a {
+        text-decoration: none;
+        color: #0b57d0;
     }
 
-    .tabla-contenidos a:hover{
-        text-decoration:underline;
+    .tabla-contenidos a:hover {
+        text-decoration: underline;
     }
     </style></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
-<main><div class="tabla-contenidos"><h2>Índice</h2><ol><li><a href="#Estructuras-de-datos-b%C3%A1sicas">1 Estructuras de datos básicas</a><ol><li><a href="#Listas-(list)">1.1 Listas (list)</a><ol><li><a href="#Acceso-a-los-elementos-de-una-lista">1.1.1 Acceso a los elementos de una lista</a></li><li><a href="#Modificar-una-lista">1.1.2 Modificar una lista</a></li><li><a href="#Operaciones-frecuentes">1.1.3 Operaciones frecuentes</a></li></ol></li><li><a href="#Tuplas-(tuple)">1.2 Tuplas (tuple)</a><ol><li><a href="#Acceso">1.2.1 Acceso</a></li><li><a href="#Desempaquetado">1.2.2 Desempaquetado</a></li></ol></li><li><a href="#Conjuntos-(set)">1.3 Conjuntos (set)</a></li></ol></li><li><a href="#Comparaci%C3%B3n-de-las-estructuras">2 Comparación de las estructuras</a></li><li><a href="#Transformaciones">3 Transformaciones</a></li><li><a href="#Ejercicio.-Inscripciones-a-un-taller-de-cocina">4 Ejercicio. Inscripciones a un taller de cocina</a></li><li><a href="#Referencias">5 Referencias</a></li></ol></div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4c7fd7db-c2e0-4c62-9c4f-acc4a0069325">
+<main><div class="tabla-contenidos"><h2>Índice</h2><ol><li><a href="#Tema-7.-Ejercicio-peatones-en-la-pandemia">1 Tema 7. Ejercicio peatones en la pandemia</a><ol><li><a href="#Carga-de-datos-y-exploraci%C3%B3n-del-dataframe">1.1 Carga de datos y exploración del dataframe</a></li><li><a href="#Analizar-y-transformar-los-tipos-de-datos">1.2 Analizar y transformar los tipos de datos</a><ol><li><a href="#Fechas">1.2.1 Fechas</a></li><li><a href="#Horas">1.2.2 Horas</a></li></ol></li><li><a href="#Seleccionar-ciertas-columnas-de-la-tabla,-las-que-me-interesan">1.3 Seleccionar ciertas columnas de la tabla, las que me interesan</a></li><li><a href="#Cambiar-el-nombre-de-la-columna-NOMBRE_VIALpor-DIRECCI%C3%93N.">1.4 Cambiar el nombre de la columna NOMBRE_VIAL por DIRECCIÓN .</a></li><li><a href="#Estudio-de-los-peatones">1.5 Estudio de los peatones</a><ol><li><a href="#Gr%C3%A1fico:-distribuci%C3%B3n-de-los-peatones">1.5.1 Gráfico: distribución de los peatones</a></li></ol></li></ol></li></ol></div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4fbb12ff-097f-4040-ae74-69f83bd71598">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="Estructuras-de-datos-b%C3%A1sicas">1 Estructuras de datos básicas<a class="anchor-link" href="#Estructuras-de-datos-b%C3%A1sicas">¶</a></h1>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b44f7bdc-6d17-4a91-aca3-f42f22dee975">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Las estructuras de datos permiten almacenar y organizar información. Python incluye cuatro estructuras fundamentales:</p>
-<ul>
-<li><p>Listas (list)</p>
-</li>
-<li><p>Tuplas (tuple)</p>
-</li>
-<li><p>Conjuntos (set)</p>
-</li>
-</ul>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=00b5345d-32e9-4327-9665-cecca97d0199">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Listas-(list)">1.1 Listas (list)<a class="anchor-link" href="#Listas-(list)">¶</a></h2><p>Las listas son colecciones ordenadas y modificables. Pueden contener elementos de distintos tipos (característica no común con otros lenguajes de programación).</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9e72a93f-4b0d-4bc2-a5eb-bc7cbc0293ea">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Crear una lista</span>
-<span class="n">frutas</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"manzana"</span><span class="p">,</span> <span class="s2">"pera"</span><span class="p">,</span> <span class="s2">"plátano"</span><span class="p">]</span>
-
-<span class="nb">print</span><span class="p">(</span><span class="n">frutas</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>['manzana', 'pera', 'plátano']
-</pre>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=aee83237-6eb4-4559-8c2b-01da4d9856d7">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Acceso-a-los-elementos-de-una-lista">1.1.1 Acceso a los elementos de una lista<a class="anchor-link" href="#Acceso-a-los-elementos-de-una-lista">¶</a></h3><p>Se acceden a los elementos mediante el operador <code>[ ]</code>. Los elementos de una lista están indexados y los índices comienzan en 0.</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ec1f21b2-041e-41a8-a34d-ea1a204ba4ff">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">frutas</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>      <span class="c1"># Primer elemento</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">frutas</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>     <span class="c1"># Último elemento</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>manzana
-plátano
-</pre>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=54e1ecd1-fc9e-4265-b775-8a86f49b4c5a">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Modificar-una-lista">1.1.2 Modificar una lista<a class="anchor-link" href="#Modificar-una-lista">¶</a></h3><p>Los elementos de la lista se modifican usando la asignación (=).</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=535af694-fe0a-4993-8a6a-af8b171999f0">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">frutas</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"uva"</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">frutas</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>['manzana', 'uva', 'plátano']
-</pre>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fce75acf-b70e-47a8-a881-4279ea6eeeee">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Operaciones-frecuentes">1.1.3 Operaciones frecuentes<a class="anchor-link" href="#Operaciones-frecuentes">¶</a></h3><p>Las operaciones definidas sobre listas las podemos encontrar en la documentación de Python (<a href="https://docs.python.org/es/3/tutorial/datastructures.html">https://docs.python.org/es/3/tutorial/datastructures.html</a>).
-No obstante, a continuación podemos ver una muestra:</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a4808cf5-aaac-4f9c-8399-2e014f384935">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">frutas</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"kiwi"</span><span class="p">)</span>      <span class="c1"># Añadir al final</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">frutas</span><span class="p">)</span>
-<span class="n">frutas</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"fresa"</span><span class="p">)</span>  <span class="c1"># Insertar en una posición</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">frutas</span><span class="p">)</span>
-<span class="n">frutas</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="s2">"uva"</span><span class="p">)</span>       <span class="c1"># Eliminar por valor</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">frutas</span><span class="p">)</span>
-<span class="n">frutas</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>      <span class="c1"># Eliminar el último</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">frutas</span><span class="p">)</span>
-<span class="n">frutas</span><span class="o">.</span><span class="n">sort</span><span class="p">()</span>      <span class="c1"># Ordenación lexicográfica</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">frutas</span><span class="p">)</span>
-
-<span class="nb">len</span><span class="p">(</span><span class="n">frutas</span><span class="p">)</span>     <span class="c1"># Tamaño, o longitud, de la lista </span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>['manzana', 'uva', 'plátano', 'kiwi']
-['manzana', 'fresa', 'uva', 'plátano', 'kiwi']
-['manzana', 'fresa', 'plátano', 'kiwi']
-['manzana', 'fresa', 'plátano']
-['fresa', 'manzana', 'plátano']
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>3</pre>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=64143fbb-4e68-4ec5-9e47-46ce7018a63c">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Tuplas-(tuple)">1.2 Tuplas (tuple)<a class="anchor-link" href="#Tuplas-(tuple)">¶</a></h2><p>Las tuplas son objetos inmutables pero con orden. Una vez creadas, no pueden modificarse.
-Se suelen usar para coordenadas, fechas fijas...</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2b88b0da-dad8-412b-a8d3-1a8df9630a8f">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">coordenada</span> <span class="o">=</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">coordenada</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>(10, 20)
-</pre>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ef8b65d2-faf2-4996-ac45-646a709cc73b">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Acceso">1.2.1 Acceso<a class="anchor-link" href="#Acceso">¶</a></h3>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0445c452-eafe-4021-b39d-48b299bda1d4">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">coordenada</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>10
-</pre>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8f8ffa71-9133-4415-bd2d-c3cbc457d7ed">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Desempaquetado">1.2.2 Desempaquetado<a class="anchor-link" href="#Desempaquetado">¶</a></h3>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4e8073de-a66a-44d1-aa45-da2af445a992">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">coordenada</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>10 20
-</pre>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f6ee6d26-3fb3-46f6-8d11-fb2549f16324">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Conjuntos-(set)">1.3 Conjuntos (set)<a class="anchor-link" href="#Conjuntos-(set)">¶</a></h2><p>Los conjuntos almacenan elementos sin orden y sin duplicados (<a href="https://docs.python.org/es/3/tutorial/datastructures.html#sets">https://docs.python.org/es/3/tutorial/datastructures.html#sets</a>).
-Algunas operaciones sobre conjuntos son:</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=40d8d59b-89bc-4d21-933f-21b2d7042a5f">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">numeros</span> <span class="o">=</span> <span class="p">{</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">}</span>  <span class="c1"># Def un cto con {}</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">numeros</span><span class="p">)</span>
-<span class="n">numeros</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>     <span class="c1"># Añade</span>
-<span class="n">numeros</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>     <span class="c1"># Añade</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">numeros</span><span class="p">)</span>
-<span class="n">numeros</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>  <span class="c1"># Elimina</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">numeros</span><span class="p">)</span>
-
-<span class="nb">print</span><span class="p">(</span><span class="s1">'---'</span><span class="p">)</span>
-
-<span class="n">A</span> <span class="o">=</span> <span class="p">{</span><span class="mi">2</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">6</span><span class="p">}</span>
-<span class="n">B</span> <span class="o">=</span> <span class="p">{</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">}</span>
-
-<span class="nb">print</span><span class="p">(</span><span class="n">A</span> <span class="o">|</span> <span class="n">B</span><span class="p">)</span>   <span class="c1"># Unión</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">A</span> <span class="o">&amp;</span> <span class="n">B</span><span class="p">)</span>   <span class="c1"># Intersección</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">A</span> <span class="o">-</span> <span class="n">B</span><span class="p">)</span>   <span class="c1"># Diferencia</span>
-<span class="nb">print</span><span class="p">(</span><span class="mi">4</span> <span class="ow">in</span> <span class="n">A</span><span class="p">)</span>      <span class="c1"># pertenencia, comprueba si un elemento pertenece a un conjunto</span>
-<span class="nb">print</span><span class="p">(</span><span class="mi">44</span> <span class="ow">in</span> <span class="n">A</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>{1, 2, 3, 4}
-{1, 2, 3, 4, 5}
-{1, 3, 4, 5}
----
-{2, 3, 4, 5, 6}
-{4}
-{2, 6}
-True
-False
-</pre>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a4c3b92f-7afc-4cad-ab5e-f9bba1d6ca73">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="Comparaci%C3%B3n-de-las-estructuras">2 Comparación de las estructuras<a class="anchor-link" href="#Comparaci%C3%B3n-de-las-estructuras">¶</a></h1><table>
+<h1 id="Tema-7.-Ejercicio-peatones-en-la-pandemia">1 Tema 7. Ejercicio peatones en la pandemia<a class="anchor-link" href="#Tema-7.-Ejercicio-peatones-en-la-pandemia">¶</a></h1><p>En este ejercicio vamos a utilizar incorporar gárficos al ejercicios de peatones hecho en el tema anterior.</p>
+<p>Recuerda que trabajamos con el fichero .csv de la página del Portal de Datos Abiertos del Ayuntamiento de Madrid (<a href="https://datos.madrid.es/">https://datos.madrid.es/</a>). Desde dicha página buscamos <code>peatones</code> y nos lleva a <code>Aforos de peatones y bicicletas</code> (<a href="https://datos.madrid.es/dataset/300321-0-aforos-peatones-bicicletas">https://datos.madrid.es/dataset/300321-0-aforos-peatones-bicicletas</a>). Aquí tenemos que descargarnos el fichero csv de peatones correspondiente al año 2020
+<a href="https://datos.madrid.es/dataset/300321-0-aforos-peatones-bicicletas/downloads">https://datos.madrid.es/dataset/300321-0-aforos-peatones-bicicletas/downloads</a>.</p>
+<p>La descripción de cada campo del fichero es:</p>
+<table>
 <thead>
 <tr>
-<th>Estructura</th>
-<th style="text-align:center">Ordenada</th>
-<th style="text-align:center">Modificable</th>
-<th style="text-align:center">Duplicados</th>
+<th>Número de columna</th>
+<th>Nombre columna</th>
+<th>Descripción</th>
+<th>Valores esperados</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Lista</td>
-<td style="text-align:center">Sí</td>
-<td style="text-align:center">Sí</td>
-<td style="text-align:center">Sí</td>
+<td>1</td>
+<td>fecha</td>
+<td>Fecha del registro. Formato de fecha: DD-MM-AAAA.</td>
+<td></td>
 </tr>
 <tr>
-<td>Tupla</td>
-<td style="text-align:center">Sí</td>
-<td style="text-align:center">No</td>
-<td style="text-align:center">Sí</td>
+<td>2</td>
+<td>hora</td>
+<td>Hora del registro. Formato de hora: HH:MM.</td>
+<td></td>
 </tr>
 <tr>
-<td>Conjunto</td>
-<td style="text-align:center">No</td>
-<td style="text-align:center">Sí</td>
-<td style="text-align:center">No</td>
+<td>3</td>
+<td>identificador</td>
+<td>Identificador único del registro.</td>
+<td>Texto</td>
+</tr>
+<tr>
+<td>4</td>
+<td>peatones</td>
+<td>Número de peatones registrados.</td>
+<td>Numérico</td>
+</tr>
+<tr>
+<td>5</td>
+<td>device_id</td>
+<td>Identificador único del registro.</td>
+<td>Texto</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Número_distrito</td>
+<td>Número identificativo del distrito.</td>
+<td>Numérico</td>
+</tr>
+<tr>
+<td>7</td>
+<td>distrito</td>
+<td>Nombre del distrito.</td>
+<td>Texto</td>
+</tr>
+<tr>
+<td>8</td>
+<td>direccion</td>
+<td>Dirección exacta del aforo.</td>
+<td>Texto</td>
+</tr>
+<tr>
+<td>9</td>
+<td>observaciones_direccion</td>
+<td>Observaciones adicionales sobre la dirección del tráfico.</td>
+<td>Texto</td>
+</tr>
+<tr>
+<td>10</td>
+<td>latitude</td>
+<td>Latitud geográfica del registro.</td>
+<td>Número decimal (40.400000)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>longitude</td>
+<td>Longitud geográfica del registro.</td>
+<td>Número decimal (3.700000)</td>
 </tr>
 </tbody>
 </table>
@@ -7934,31 +7623,108 @@ False
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a8aa511a-382e-4b18-a286-c108feff9e65">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4cbf8fb2-228a-4d40-93a5-aef6a340df3f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="Transformaciones">3 Transformaciones<a class="anchor-link" href="#Transformaciones">¶</a></h1><p>Una estructura de datos se puede transformar en otra</p>
+<h2 id="Carga-de-datos-y-exploraci%C3%B3n-del-dataframe">1.1 Carga de datos y exploración del dataframe<a class="anchor-link" href="#Carga-de-datos-y-exploraci%C3%B3n-del-dataframe">¶</a></h2><p>Después de descargarnos el fichero <code>300321-3-aforos-peatones-bicicletas-csv.csv</code> correspondiente al año 2020  de la web <a href="https://datos.madrid.es/dataset/300321-0-aforos-peatones-bicicletas/downloads">https://datos.madrid.es/dataset/300321-0-aforos-peatones-bicicletas/downloads</a>, lo dejamos en nuestra carpeta llamada Data y lo importamos como un dataframe llamado df.</p>
+<p>Lo primero que tenemos que hacer es ver el contenido del fichero con una aplicación de texto plano y veo que el csv no está separado por <code>comas</code>, sino por <code>punto y coma</code> y además, utiliza la <code>coma</code> como separador decimal en LATITUD y LONGITUD. Así que se debe indicar <code>sep=";"</code> y <code>decimal=","</code> como parámetros de la carga de pandas <code>pd.read_csv</code>.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=581b2384-b13c-45b1-a698-e6feba3f5d0a">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=7be59ca7-bc29-4d22-8d57-ff0d434a638e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">A</span> <span class="o">=</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>  <span class="c1"># Lista [] con corchetes </span>
-<span class="n">tuple_A</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">tuple_A</span><span class="p">,</span> <span class="s2">"   Obs: tupla ( ) con paréntesis"</span><span class="p">)</span>
-<span class="n">set_A</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">set_A</span><span class="p">,</span> <span class="s2">"   Obs: cto { } con llaves"</span><span class="p">)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span> <span class="nn">pandas</span> <span class="k">as</span> <span class="nn">pd</span>
+<span class="kn">import</span> <span class="nn">matplotlib.pyplot</span> <span class="k">as</span> <span class="nn">plt</span>
 
-<span class="n">B</span> <span class="o">=</span> <span class="p">{</span><span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">1</span><span class="p">}</span>  <span class="c1"># cto { } con llaves</span>
-<span class="n">list_B</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">B</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">list_B</span><span class="p">,</span> <span class="s2">"   Obs:  Lista [] con corchetes"</span><span class="p">)</span> 
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span>
+    <span class="s2">"./../Data/300321-3-aforos-peatones-bicicletas-csv.csv"</span><span class="p">,</span>
+    <span class="n">sep</span><span class="o">=</span><span class="s2">";"</span><span class="p">,</span>
+    <span class="n">decimal</span><span class="o">=</span><span class="s2">","</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=eb93f7bb-9ecf-4c59-8d24-84d08b17be91">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Muestra el DataFrame para comprobar que la carga se ha realizado correctamente. Puedes escribir simplemente el nombre del objeto.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8d097364-5bb0-439e-86f3-fd91c9aa047f">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Analizar-y-transformar-los-tipos-de-datos">1.2 Analizar y transformar los tipos de datos<a class="anchor-link" href="#Analizar-y-transformar-los-tipos-de-datos">¶</a></h2>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d49e1e04-6fc0-41bb-befc-4f62e778359e">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Por el trabajo del tema anterior ya sabemos que</p>
+<ul>
+<li><code>PEATONES</code>, <code>NÚMERO_DISTRITO</code>, <code>NÚMERO</code>y <code>CÓDIGO_POSTAL</code> son <code>int64</code>,</li>
+<li><code>LATITUD</code> y <code>LONGITUD</code> son <code>float64</code>.</li>
+<li>resto son de tipo  object</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9c6464a4-694b-4310-955f-49ed6085ee50">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Pero en python tenemos un tipo de datos específico para la fecha y la hora</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c4149316-ccd6-47fc-a26a-3110c66266a3">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="Fechas">1.2.1 Fechas<a class="anchor-link" href="#Fechas">¶</a></h3><p>En Python usamos <code>pd.to_datetime()</code> para convertir los tipos de los valores de la columna <code>FECHA</code>. con el parámetro <code>dayfirst = True</code> para indicar a pandas que, al interpretar una fecha, el primer número corresponde al día pues la fecha está escrita con el día antes del mes.</p>
+<p>Al ejecutar <code>df["FECHA"] = pd.to_datetime(df["FECHA"], dayfirst=True)</code> da error porque el fichero hay dos formatos diferentes en las fechas, unos es con la hora <code>01/01/2020 00:00</code> y el otro es sin hora <code>02/09/2020</code>.
+Pandas ha inferido inicialmente el formato <code>%d/%m/%Y %H:%M</code> pero ha detectado un valor que no seguía este formato. Pandas nos aconseja que tomemos el formato mixto para la fecha.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e706b85e-5a27-4aea-b5ab-345d093a0883">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">df</span><span class="p">[</span><span class="s2">"FECHA"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span>
+    <span class="n">df</span><span class="p">[</span><span class="s2">"FECHA"</span><span class="p">],</span>
+    <span class="n">dayfirst</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="nb">format</span> <span class="o">=</span> <span class="s2">"mixed"</span>
+<span class="p">)</span>
+
+<span class="c1"># comprobamos el tipo del primer valor de la columna `FECHA`</span>
+<span class="nb">type</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"FECHA"</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
 </pre></div>
 </div>
 </div>
@@ -7968,213 +7734,215 @@ False
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>(3, 5, 1, 4, 4, 3, 2, 1)    Obs: tupla ( ) con paréntesis
-{1, 2, 3, 4, 5}    Obs: cto { } con llaves
-[1, 2, 5, 6]    Obs:  Lista [] con corchetes
-</pre>
+<div class="jp-OutputArea-child jp-OutputArea-executeResult">
+<div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
+<pre>pandas._libs.tslibs.timestamps.Timestamp</pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b6089fe7-e123-43f4-881b-098c5a060e18">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=96387b3e-a97b-4e3f-8da6-aa3fa346607d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="Ejercicio.-Inscripciones-a-un-taller-de-cocina">4 Ejercicio. Inscripciones a un taller de cocina<a class="anchor-link" href="#Ejercicio.-Inscripciones-a-un-taller-de-cocina">¶</a></h1><p>En un taller de cocina algunas personas se han apuntado más de una vez por error.
-Utiliza una lista y un conjunto para ver la diferencia.</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=9cdfdd29-8097-435e-8525-2deee86b6a28">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">inscripciones</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Ana"</span><span class="p">,</span> <span class="s2">"Carmen"</span><span class="p">,</span> <span class="s2">"Jose"</span><span class="p">,</span> <span class="s2">"Conchi"</span><span class="p">,</span> <span class="s2">"Lucía"</span><span class="p">,</span> <span class="s2">"Alejandra"</span><span class="p">,</span> <span class="s2">"Sonia"</span><span class="p">,</span> <span class="s2">"Luis"</span><span class="p">,</span> <span class="s2">"Ana"</span><span class="p">,</span> <span class="s2">"Marta"</span><span class="p">,</span> <span class="s2">"Luis"</span><span class="p">,</span> <span class="s2">"Sonia"</span><span class="p">]</span>
-</pre></div>
+<p>Ahora sí que estamos trabajando con fechas reales y podemos, por ejemplo,
+extraer de FECHA una parte concreta utilizando el accesor <code>.dt</code>. Prueba primero con el año (<code>df["FECHA"].dt.year</code>), después con el mes y finalmente con el nombre del día de la semana.</p>
 </div>
 </div>
 </div>
 </div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=00c8521d-8c8e-4d19-a1d1-0a59eb74c784">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=32941cda-2cb0-4c57-9dc0-1dd8fbbae428">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Realiza las siguientes acciones:</p>
-<ol>
-<li><p>Muestra la lista de inscripciones.</p>
-</li>
-<li><p>¿Cuántas inscripciones hay?.</p>
-</li>
-<li><p>Añade a Carlos al final.</p>
-</li>
-<li><p>Vuelve a mostrar la lista y el número de inscripciones.</p>
-</li>
-<li><p>Ahora convierte la lista en un conjunto.</p>
-</li>
-<li><p>Muestra el conjunto.</p>
-</li>
-<li><p>¿Cuántos participantes diferentes hay?.</p>
-</li>
-<li><p>Añade a Elena al conjunto.</p>
-</li>
-<li><p>Comprueba si Marta está inscrita usando in.</p>
-</li>
-<li><p>Comprueba si Sonia NO está inscrita, usa el not.</p>
-</li>
-</ol>
+<h3 id="Horas">1.2.2 Horas<a class="anchor-link" href="#Horas">¶</a></h3><p>Ahora vamos con la columna <code>HORA</code> que aparece como texto de la forma <code>00:00</code> y <code>01:00</code>. Estos valores podemos convertirlos a un tipo de hora con <code>pd.to_datetime()</code> con formato <code>%H:%M</code> como parámetro. Finalmente, aplicamos <code>pd.to_datetime().dt.time</code> para quedarnos únicamente con la parte de la hora.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=70b952ae-d03e-4b6f-9c3b-2eb35441cd3d">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2913a4a0-050d-4fa4-88ed-fd771bc045ce">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Muestra la lista de inscripciones.</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">df</span><span class="p">[</span><span class="s2">"HORA"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span>
+    <span class="n">df</span><span class="p">[</span><span class="s2">"HORA"</span><span class="p">],</span>
+    <span class="nb">format</span><span class="o">=</span><span class="s2">"%H:%M"</span>
+<span class="p">)</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">time</span>
+
+<span class="nb">type</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"HORA"</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
 </pre></div>
 </div>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=d2bfec85-c3a5-4952-bc49-43b7cf1070d6">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 2. ¿Cuántas inscripciones hay?.</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=9c9f89bb-355e-4a35-988e-d218d4f2b2d2">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 3. Añade a Carlos al final.</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=f15927d9-9657-4773-a254-a41ef79d4059">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 4. Vuelve a mostrar la lista y el número de inscripciones.</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=1a2ca6a6-2dbb-4d92-a77d-01b077504ba7">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 5. Ahora convierte la lista en un conjunto. </span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=54e02bb1-3e4d-46ca-b55c-b17432f47d84">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 6. Muestra el conjunto.</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=338822a4">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 7. ¿Cuántos participantes diferentes hay?.</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=c253ac54">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 8. Añade a Elena al conjunto.</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=d2ff48b5">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 9. Comprueba si Marta está inscrita usando in.</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=47bad991">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 10. Comprueba si Sonia NO está inscrita, usa el not.</span>
-</pre></div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child jp-OutputArea-executeResult">
+<div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
+<pre>datetime.time</pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0669eb54-5c5d-447c-8372-169e0a94f4c7">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4f1b8954-4b94-4781-a369-bd0901f5e371">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="Referencias">5 Referencias<a class="anchor-link" href="#Referencias">¶</a></h1><ul>
-<li><a href="http://docs.python.org.ar/tutorial/pdfs/TutorialPython3.pdf">Tutorial de Python. Por Guido Van Rossum</a></li>
-<li><a href="https://www.python.org/dev/peps/pep-0008/">Guía de estilo de código Python</a></li>
-<li><a href="http://www.garceta.es/libro.php?ISBN=978-84-1622-883-6">Big Data. Análisis de datos con Python. Sarasa Cabezuelo, Antonio; García Ruiz, Yolanda Aditorial Garceta. ISBN: 978-84-1622-883-6</a></li>
-</ul>
+<h2 id="Seleccionar-ciertas-columnas-de-la-tabla,-las-que-me-interesan">1.3 Seleccionar ciertas columnas de la tabla, las que me interesan<a class="anchor-link" href="#Seleccionar-ciertas-columnas-de-la-tabla,-las-que-me-interesan">¶</a></h2><p>Crea un nuevo DataFrame <code>df_1</code> seleccionando únicamente las columnas:
+<code>FECHA</code>, <code>HORA</code>, <code>PEATONES</code>, <code>DISTRITO</code>, <code>NOMBRE_VIAL</code> y <code>NÚMERO</code>.
+Para seleccionar varias columnas necesitas una lista de nombres dentro de los corchetes.
+Usa <code>.copy()</code> para crear un nuevo DataFrame independiente.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=c5c1b0e9-fbfc-4248-94e6-c16acf0d24a2">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span> 
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3d33f3a0-df95-47af-837e-368d050e44c8">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Cambiar-el-nombre-de-la-columna-NOMBRE_VIALpor-DIRECCI%C3%93N.">1.4 Cambiar el nombre de la columna NOMBRE_VIAL por DIRECCIÓN .<a class="anchor-link" href="#Cambiar-el-nombre-de-la-columna-NOMBRE_VIALpor-DIRECCI%C3%93N.">¶</a></h2><p>Utiliza <code>rename()</code> para cambiar el nombre de <code>NOMBRE_VIAL</code> por <code>DIRECCIÓN</code>.
+Después puedes consultar <code>df_1.columns</code> para comprobar el cambio.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=8ccf5e11-805f-4ceb-a57a-29cec310610e">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span> 
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=70b9a7a6-08fa-46bf-9c66-36a5cb3cf0c3">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Estudio-de-los-peatones">1.5 Estudio de los peatones<a class="anchor-link" href="#Estudio-de-los-peatones">¶</a></h2><p><code>plt.plot()</code> dibuja un gráfico de líneas, el resultado puede parecer un gráfico de barras por dos motivos: hay muchos registros y puede haber varias observaciones con la misma fecha.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=aa35d251">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span> 
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c71270f6-f4ff-49d9-b714-e9506f9d5fff">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>¿Cómo representar el total de peatones por fecha?</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=2aa49733-e760-4147-bdbc-f4f98c206385">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span> 
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0f0111b5">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="Gr%C3%A1fico:-distribuci%C3%B3n-de-los-peatones">1.5.1 Gráfico: distribución de los peatones<a class="anchor-link" href="#Gr%C3%A1fico:-distribuci%C3%B3n-de-los-peatones">¶</a></h3><p>Cada valor de <code>PEATONES</code> es una observación del fichero. El <em>histograma</em> permite ver si la mayoría de las lecturas se concentran en valores pequeños o grandes. La distribución reúne distintas horas y puntos de aforo, por lo que no representa el total diario de la ciudad.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=572861d5">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span> 
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0627ae5f-47f8-446b-a544-77c9a65cfe0f">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Intrepreta este gráfico, para ello fíjate que el valor máximo de la columna <code>PEATONES</code> es 16673 y el mínimo es 0.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=e3e05a31-8752-408f-9f10-67337f502b1c">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span> 
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=b0ca8e28-0f04-46c1-9697-82efb5c68b3b">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span> 
+</pre></div>
+</div>
 </div>
 </div>
 </div>

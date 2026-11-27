@@ -7508,29 +7508,30 @@ a.anchor-link {
   }
 </style>
 <!-- End of mermaid configuration --><style>
-    .tabla-contenidos{
-        background:#f8f9fa;
-        border:1px solid #ddd;
-        border-radius:8px;
-        padding:20px;
-        margin-bottom:30px;
+    .tabla-contenidos {
+        background: #f8f9fa;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 30px;
     }
 
-    .tabla-contenidos ol{
-        margin-left:20px;
+    .tabla-contenidos ol {
+        list-style: none;
+        margin-left: 20px;
     }
 
-    .tabla-contenidos a{
-        text-decoration:none;
-        color:#0b57d0;
+    .tabla-contenidos a {
+        text-decoration: none;
+        color: #0b57d0;
     }
 
-    .tabla-contenidos a:hover{
-        text-decoration:underline;
+    .tabla-contenidos a:hover {
+        text-decoration: underline;
     }
     </style></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
-<main><div class="tabla-contenidos"><h2>Índice</h2><ol><li><a href="#Funciones-definidas">1 Funciones definidas</a><ol><li><a href="#Definici%C3%B3n-y-llamada-de-una-funci%C3%B3n">1.1 Definición y llamada de una función</a></li><li><a href="#Partes-de-una-funci%C3%B3n">1.2 Partes de una función</a><ol><li><a href="#Cabecera:">1.2.1 Cabecera:</a></li><li><a href="#Cuerpo">1.2.2 Cuerpo</a></li></ol></li></ol></li><li><a href="#Documentaci%C3%B3n-de-una-funci%C3%B3n-(docstring)">2 Documentación de una función (docstring)</a></li><li><a href="#Anotaciones-de-tipos">3 Anotaciones de tipos</a></li><li><a href="#Referencias">4 Referencias</a></li></ol></div>
+<main><div class="tabla-contenidos"><h2>Índice</h2><ol><li><a href="#Funciones-definidas">1 Funciones definidas</a><ol><li><a href="#Definici%C3%B3n-y-llamada-de-una-funci%C3%B3n">1.1 Definición y llamada de una función</a></li><li><a href="#Partes-de-una-funci%C3%B3n">1.2 Partes de una función</a><ol><li><a href="#Cabecera:">1.2.1 Cabecera:</a></li><li><a href="#Cuerpo">1.2.2 Cuerpo</a></li></ol></li><li><a href="#Documentaci%C3%B3n-de-una-funci%C3%B3n-(docstring)">1.3 Documentación de una función (docstring)</a></li><li><a href="#Anotaciones-de-tipos">1.4 Anotaciones de tipos</a></li></ol></li></ol></div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -7637,7 +7638,7 @@ Además hay una instrucción especial, llamada <em>return</em> sirve para expres
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="Documentaci%C3%B3n-de-una-funci%C3%B3n-(docstring)">2 Documentación de una función (docstring)<a class="anchor-link" href="#Documentaci%C3%B3n-de-una-funci%C3%B3n-(docstring)">¶</a></h1><p>Debemos indicar lo que hace la función</p>
+<h2 id="Documentaci%C3%B3n-de-una-funci%C3%B3n-(docstring)">1.3 Documentación de una función (docstring)<a class="anchor-link" href="#Documentaci%C3%B3n-de-una-funci%C3%B3n-(docstring)">¶</a></h2><p>Debemos indicar lo que hace la función</p>
 </div>
 </div>
 </div>
@@ -7665,7 +7666,7 @@ Además hay una instrucción especial, llamada <em>return</em> sirve para expres
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="Anotaciones-de-tipos">3 Anotaciones de tipos<a class="anchor-link" href="#Anotaciones-de-tipos">¶</a></h1><p>Aunque la <em>anotación de tipos</em> no es obligatoria en Python, nos ayuda a entender las definiciones que escribimos hace tiempo o que han creado otras personas.</p>
+<h2 id="Anotaciones-de-tipos">1.4 Anotaciones de tipos<a class="anchor-link" href="#Anotaciones-de-tipos">¶</a></h2><p>Aunque la <em>anotación de tipos</em> no es obligatoria en Python, nos ayuda a entender las definiciones que escribimos hace tiempo o que han creado otras personas.</p>
 <p>Las anotaciones de tipos no cambian el funcionamiento del programa, solo sirven para indicar qué tipo de datos reciben los parámetros de una función y qué tipo de dato devuelve.</p>
 <pre><code>def area_rectangulo(base: float, altura: float) -&gt; float:
     """
@@ -7710,8 +7711,13 @@ Además hay una instrucción especial, llamada <em>return</em> sirve para expres
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="Referencias">4 Referencias<a class="anchor-link" href="#Referencias">¶</a></h1><p>Funciones:
+<blockquote>
+<p>Referencias</p>
+</blockquote>
+<blockquote>
+<p>Funciones:
 <a href="https://docs.python.org/es/3/tutorial/controlflow.html#defining-functions">https://docs.python.org/es/3/tutorial/controlflow.html#defining-functions</a></p>
+</blockquote>
 </div>
 </div>
 </div>
