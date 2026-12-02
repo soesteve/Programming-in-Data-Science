@@ -148,7 +148,8 @@ def anadir_indice_numerado(html_path):
 # Recorrer todos los notebooks
 # ------------------------------------------------------------------
 
-for archivo in CARPETA.rglob("*.ipynb"):
+#for archivo in CARPETA.rglob("*.ipynb"):
+for archivo in CARPETA.rglob("FS.ipynb"):
 
     print(f"\nProcesando: {archivo}")
 

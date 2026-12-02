@@ -7531,7 +7531,7 @@ a.anchor-link {
     }
     </style></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
-<main><div class="tabla-contenidos"><h2>Índice</h2><ol><li><a href="#Exploraci%C3%B3n-y-manipulaci%C3%B3n-de-Datos-con-Pandas">1 Exploración y manipulación de Datos con Pandas</a><ol><li><a href="#Crear-un-DataFrame-manualmente:">1.1 Crear un DataFrame manualmente:</a></li><li><a href="#Importar-los-datos-desde-un-fichero">1.2 Importar los datos desde un fichero</a></li><li><a href="#Explorar-un-data-frame">1.3 Explorar un data frame</a></li><li><a href="#Seleccionar-filas-y-columnas">1.4 Seleccionar filas y columnas</a></li><li><a href="#Filtrar">1.5 Filtrar</a></li><li><a href="#Ordenar">1.6 Ordenar</a></li><li><a href="#Crear-nuevas-columnas">1.7 Crear nuevas columnas</a></li><li><a href="#Renombrar-columnas">1.8 Renombrar columnas</a></li><li><a href="#Seleccionar-ciertas-columnas">1.9 Seleccionar ciertas columnas</a></li><li><a href="#Operaciones-sobre-una-columna-num%C3%A9rica">1.10 Operaciones sobre una columna numérica</a></li><li><a href="#Agrupar">1.11 Agrupar</a></li><li><a href="#Guardar-datos">1.12 Guardar datos</a></li></ol></li></ol></div>
+<main><div class="tabla-contenidos"><h2>Índice</h2><ol><li><a href="#Exploraci%C3%B3n-y-manipulaci%C3%B3n-de-Datos-con-Pandas">1 Exploración y manipulación de Datos con Pandas</a><ol><li><a href="#Crear-un-DataFrame-manualmente:">1.1 Crear un DataFrame manualmente:</a></li><li><a href="#Seleccionar-filas-y-columnas">1.2 Seleccionar filas y columnas</a></li><li><a href="#Filtrar">1.3 Filtrar</a></li><li><a href="#Ordenar">1.4 Ordenar</a></li><li><a href="#Crear-nuevas-columnas">1.5 Crear nuevas columnas</a></li><li><a href="#Renombrar-columnas">1.6 Renombrar columnas</a></li><li><a href="#Seleccionar-ciertas-columnas">1.7 Seleccionar ciertas columnas</a></li><li><a href="#Agrupar">1.8 Agrupar</a></li></ol></li></ol></div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=14414c25-f023-45b3-8528-bd3255cf32a7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -7577,9 +7577,9 @@ Podemos crear un DataFrame manualmente o importarlo desde un fichero.</p>
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span> <span class="nn">pandas</span> <span class="k">as</span> <span class="nn">pd</span>
 
 <span class="n">datos</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">"Nombre"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Ana"</span><span class="p">,</span> <span class="s2">"Luis"</span><span class="p">,</span> <span class="s2">"Marta"</span><span class="p">],</span>
-    <span class="s2">"Edad"</span><span class="p">:</span> <span class="p">[</span><span class="mi">24</span><span class="p">,</span><span class="mi">31</span><span class="p">,</span><span class="mi">28</span><span class="p">],</span>
-    <span class="s2">"Ciudad"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Madrid"</span><span class="p">,</span><span class="s2">"Sevilla"</span><span class="p">,</span><span class="s2">"Valencia"</span><span class="p">]</span>
+    <span class="s2">"Nombre"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Carmen"</span><span class="p">,</span> <span class="s2">"José"</span><span class="p">,</span> <span class="s2">"Conchi"</span><span class="p">,</span> <span class="s2">"Sonia"</span><span class="p">],</span>
+    <span class="s2">"Edad"</span><span class="p">:</span> <span class="p">[</span><span class="mi">24</span><span class="p">,</span><span class="mi">31</span><span class="p">,</span><span class="mi">28</span><span class="p">,</span><span class="mi">12</span><span class="p">],</span>
+    <span class="s2">"Ciudad"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Madrid"</span><span class="p">,</span><span class="s2">"Sevilla"</span><span class="p">,</span><span class="s2">"Valencia"</span><span class="p">,</span> <span class="s2">"Madrid"</span><span class="p">]</span>
 <span class="p">}</span>
 
 <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">datos</span><span class="p">)</span>
@@ -7622,181 +7622,25 @@ Podemos crear un DataFrame manualmente o importarlo desde un fichero.</p>
 <tbody>
 <tr>
 <th>0</th>
-<td>Ana</td>
-<td>24</td>
-<td>Madrid</td>
-</tr>
-<tr>
-<th>1</th>
-<td>Luis</td>
-<td>31</td>
-<td>Sevilla</td>
-</tr>
-<tr>
-<th>2</th>
-<td>Marta</td>
-<td>28</td>
-<td>Valencia</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a495e232-e9d8-46b6-96b1-7265bd5134cf">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Importar-los-datos-desde-un-fichero">1.2 Importar los datos desde un fichero<a class="anchor-link" href="#Importar-los-datos-desde-un-fichero">¶</a></h2><p>A la vez que importamos los datos, se crea el dataframe.
-Los datos pueden estar almacenados en distintos formatos, nosotros vamos a trabajar con ficheros cvs y excel.</p>
-<p><em><strong>Leer un archivo CSV</strong></em></p>
-<p>Un archivo CSV es un texto donde las columnas están separadas por comas.</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=49163d9b-8e8a-40ca-bc80-3b58b432dff1">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"./Data/Nombre_Edad_Ciudad.csv"</span><span class="p">)</span>
-<span class="c1"># número de filas y columnas</span>
-<span class="n">df</span><span class="o">.</span><span class="n">shape</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>(6, 3)</pre>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ad94c9de-042b-4d46-9eb7-2281a4b285a7">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><em><strong>Leer un archivo Excel</strong></em></p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ba587881-0fde-4fa1-93bf-8f96c1ba5e59">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span> <span class="nn">openpyxl</span>
-<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_excel</span><span class="p">(</span><span class="s2">"./Data/Nombre_Edad_Ciudad.xlsx"</span><span class="p">)</span>
-<span class="c1"># número de filas y columnas</span>
-<span class="n">df</span><span class="o">.</span><span class="n">shape</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>(6, 3)</pre>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d7a7abb4-249e-4066-a0cc-b163e1b8c281">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">df</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
-<div>
-<style scoped="">
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-
-    .dataframe thead th {
-        text-align: right;
-    }
-</style>
-<table border="1" class="dataframe">
-<thead>
-<tr style="text-align: right;">
-<th></th>
-<th>Nombre</th>
-<th>Edad</th>
-<th>Ciudad</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<th>0</th>
-<td>Sonia</td>
-<td>24</td>
-<td>Madrid</td>
-</tr>
-<tr>
-<th>1</th>
 <td>Carmen</td>
+<td>24</td>
+<td>Madrid</td>
+</tr>
+<tr>
+<th>1</th>
+<td>José</td>
 <td>31</td>
 <td>Sevilla</td>
 </tr>
 <tr>
 <th>2</th>
-<td>Marta</td>
+<td>Conchi</td>
 <td>28</td>
 <td>Valencia</td>
 </tr>
 <tr>
 <th>3</th>
-<td>Jose</td>
-<td>40</td>
-<td>Segovia</td>
-</tr>
-<tr>
-<th>4</th>
-<td>Nieves</td>
-<td>16</td>
-<td>Madrid</td>
-</tr>
-<tr>
-<th>5</th>
-<td>Carlitos</td>
+<td>Sonia</td>
 <td>12</td>
 <td>Madrid</td>
 </tr>
@@ -7808,66 +7652,12 @@ Los datos pueden estar almacenados en distintos formatos, nosotros vamos a traba
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=65db6f52-9213-4ec3-bb84-65d5c81b6e6e">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Explorar-un-data-frame">1.3 Explorar un data frame<a class="anchor-link" href="#Explorar-un-data-frame">¶</a></h2>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b054b200-00fc-41c8-9938-f3aa101bcce1">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>El comando <code>df.info()</code> nos da un resumen general del DataFrame que nos da la estructura, tipos y valores no nulos.</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=87c1517d-9daa-4612-a02c-580a313daa68">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">df</span><span class="o">.</span><span class="n">info</span><span class="p">()</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>&lt;class 'pandas.core.frame.DataFrame'&gt;
-RangeIndex: 6 entries, 0 to 5
-Data columns (total 3 columns):
- #   Column  Non-Null Count  Dtype 
----  ------  --------------  ----- 
- 0   Nombre  6 non-null      object
- 1   Edad    6 non-null      int64 
- 2   Ciudad  6 non-null      object
-dtypes: int64(1), object(2)
-memory usage: 276.0+ bytes
-</pre>
-</div>
-</div>
-</div>
-</div>
-</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=95fbc6c4-ab26-45fd-bb67-e42d0ffdb16d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Seleccionar-filas-y-columnas">1.4 Seleccionar filas y columnas<a class="anchor-link" href="#Seleccionar-filas-y-columnas">¶</a></h2>
+<h2 id="Seleccionar-filas-y-columnas">1.2 Seleccionar filas y columnas<a class="anchor-link" href="#Seleccionar-filas-y-columnas">¶</a></h2>
 </div>
 </div>
 </div>
@@ -7905,7 +7695,7 @@ memory usage: 276.0+ bytes
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>'Jose'</pre>
+<pre>'Sonia'</pre>
 </div>
 </div>
 </div>
@@ -7929,8 +7719,8 @@ memory usage: 276.0+ bytes
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>Nombre    Jose
-Edad        40
+<pre>Nombre    Sonia
+Edad         12
 Name: 3, dtype: object</pre>
 </div>
 </div>
@@ -7955,9 +7745,9 @@ Name: 3, dtype: object</pre>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>Nombre       Jose
-Edad           40
-Ciudad    Segovia
+<pre>Nombre     Sonia
+Edad          12
+Ciudad    Madrid
 Name: 3, dtype: object</pre>
 </div>
 </div>
@@ -8007,32 +7797,22 @@ Name: 3, dtype: object</pre>
 <tbody>
 <tr>
 <th>0</th>
-<td>Sonia</td>
+<td>Carmen</td>
 <td>24</td>
 </tr>
 <tr>
 <th>1</th>
-<td>Carmen</td>
+<td>José</td>
 <td>31</td>
 </tr>
 <tr>
 <th>2</th>
-<td>Marta</td>
+<td>Conchi</td>
 <td>28</td>
 </tr>
 <tr>
 <th>3</th>
-<td>Jose</td>
-<td>40</td>
-</tr>
-<tr>
-<th>4</th>
-<td>Nieves</td>
-<td>16</td>
-</tr>
-<tr>
-<th>5</th>
-<td>Carlitos</td>
+<td>Sonia</td>
 <td>12</td>
 </tr>
 </tbody>
@@ -8061,7 +7841,7 @@ Name: 3, dtype: object</pre>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>'Jose'</pre>
+<pre>'Sonia'</pre>
 </div>
 </div>
 </div>
@@ -8085,8 +7865,8 @@ Name: 3, dtype: object</pre>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>Nombre    Jose
-Edad        40
+<pre>Nombre    Sonia
+Edad         12
 Name: 3, dtype: object</pre>
 </div>
 </div>
@@ -8111,9 +7891,9 @@ Name: 3, dtype: object</pre>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>Nombre       Jose
-Edad           40
-Ciudad    Segovia
+<pre>Nombre     Sonia
+Edad          12
+Ciudad    Madrid
 Name: 3, dtype: object</pre>
 </div>
 </div>
@@ -8164,13 +7944,13 @@ Name: 3, dtype: object</pre>
 <tbody>
 <tr>
 <th>0</th>
-<td>Sonia</td>
+<td>Carmen</td>
 <td>24</td>
 <td>Madrid</td>
 </tr>
 <tr>
 <th>1</th>
-<td>Carmen</td>
+<td>José</td>
 <td>31</td>
 <td>Sevilla</td>
 </tr>
@@ -8225,32 +8005,22 @@ Name: 3, dtype: object</pre>
 <tbody>
 <tr>
 <th>0</th>
-<td>Sonia</td>
+<td>Carmen</td>
 <td>24</td>
 </tr>
 <tr>
 <th>1</th>
-<td>Carmen</td>
+<td>José</td>
 <td>31</td>
 </tr>
 <tr>
 <th>2</th>
-<td>Marta</td>
+<td>Conchi</td>
 <td>28</td>
 </tr>
 <tr>
 <th>3</th>
-<td>Jose</td>
-<td>40</td>
-</tr>
-<tr>
-<th>4</th>
-<td>Nieves</td>
-<td>16</td>
-</tr>
-<tr>
-<th>5</th>
-<td>Carlitos</td>
+<td>Sonia</td>
 <td>12</td>
 </tr>
 </tbody>
@@ -8360,9 +8130,7 @@ Name: 3, dtype: object</pre>
 <pre>0    24
 1    31
 2    28
-3    40
-4    16
-5    12
+3    12
 Name: Edad, dtype: int64</pre>
 </div>
 </div>
@@ -8412,32 +8180,22 @@ Name: Edad, dtype: int64</pre>
 <tbody>
 <tr>
 <th>0</th>
-<td>Sonia</td>
+<td>Carmen</td>
 <td>24</td>
 </tr>
 <tr>
 <th>1</th>
-<td>Carmen</td>
+<td>José</td>
 <td>31</td>
 </tr>
 <tr>
 <th>2</th>
-<td>Marta</td>
+<td>Conchi</td>
 <td>28</td>
 </tr>
 <tr>
 <th>3</th>
-<td>Jose</td>
-<td>40</td>
-</tr>
-<tr>
-<th>4</th>
-<td>Nieves</td>
-<td>16</td>
-</tr>
-<tr>
-<th>5</th>
-<td>Carlitos</td>
+<td>Sonia</td>
 <td>12</td>
 </tr>
 </tbody>
@@ -8453,7 +8211,7 @@ Name: Edad, dtype: int64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Filtrar">1.5 Filtrar<a class="anchor-link" href="#Filtrar">¶</a></h2>
+<h2 id="Filtrar">1.3 Filtrar<a class="anchor-link" href="#Filtrar">¶</a></h2>
 </div>
 </div>
 </div>
@@ -8512,15 +8270,9 @@ Name: Edad, dtype: int64</pre>
 <tbody>
 <tr>
 <th>1</th>
-<td>Carmen</td>
+<td>José</td>
 <td>31</td>
 <td>Sevilla</td>
-</tr>
-<tr>
-<th>3</th>
-<td>Jose</td>
-<td>40</td>
-<td>Segovia</td>
 </tr>
 </tbody>
 </table>
@@ -8574,19 +8326,19 @@ Name: Edad, dtype: int64</pre>
 <tbody>
 <tr>
 <th>0</th>
-<td>Sonia</td>
+<td>Carmen</td>
 <td>24</td>
 <td>Madrid</td>
 </tr>
 <tr>
 <th>1</th>
-<td>Carmen</td>
+<td>José</td>
 <td>31</td>
 <td>Sevilla</td>
 </tr>
 <tr>
 <th>2</th>
-<td>Marta</td>
+<td>Conchi</td>
 <td>28</td>
 <td>Valencia</td>
 </tr>
@@ -8642,19 +8394,13 @@ Name: Edad, dtype: int64</pre>
 <tbody>
 <tr>
 <th>0</th>
-<td>Sonia</td>
+<td>Carmen</td>
 <td>24</td>
 <td>Madrid</td>
 </tr>
 <tr>
-<th>4</th>
-<td>Nieves</td>
-<td>16</td>
-<td>Madrid</td>
-</tr>
-<tr>
-<th>5</th>
-<td>Carlitos</td>
+<th>3</th>
+<td>Sonia</td>
 <td>12</td>
 <td>Madrid</td>
 </tr>
@@ -8671,7 +8417,7 @@ Name: Edad, dtype: int64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Ordenar">1.6 Ordenar<a class="anchor-link" href="#Ordenar">¶</a></h2><p>Se pueden <strong>ordenar</strong> los datos por determinadas columnas.</p>
+<h2 id="Ordenar">1.4 Ordenar<a class="anchor-link" href="#Ordenar">¶</a></h2><p>Se pueden <strong>ordenar</strong> los datos por determinadas columnas.</p>
 </div>
 </div>
 </div>
@@ -8719,40 +8465,28 @@ Name: Edad, dtype: int64</pre>
 </thead>
 <tbody>
 <tr>
-<th>5</th>
-<td>Carlitos</td>
+<th>3</th>
+<td>Sonia</td>
 <td>12</td>
 <td>Madrid</td>
 </tr>
 <tr>
-<th>4</th>
-<td>Nieves</td>
-<td>16</td>
-<td>Madrid</td>
-</tr>
-<tr>
 <th>0</th>
-<td>Sonia</td>
+<td>Carmen</td>
 <td>24</td>
 <td>Madrid</td>
 </tr>
 <tr>
 <th>2</th>
-<td>Marta</td>
+<td>Conchi</td>
 <td>28</td>
 <td>Valencia</td>
 </tr>
 <tr>
 <th>1</th>
-<td>Carmen</td>
+<td>José</td>
 <td>31</td>
 <td>Sevilla</td>
-</tr>
-<tr>
-<th>3</th>
-<td>Jose</td>
-<td>40</td>
-<td>Segovia</td>
 </tr>
 </tbody>
 </table>
@@ -8805,38 +8539,26 @@ Name: Edad, dtype: int64</pre>
 </thead>
 <tbody>
 <tr>
-<th>3</th>
-<td>Jose</td>
-<td>40</td>
-<td>Segovia</td>
-</tr>
-<tr>
 <th>1</th>
-<td>Carmen</td>
+<td>José</td>
 <td>31</td>
 <td>Sevilla</td>
 </tr>
 <tr>
 <th>2</th>
-<td>Marta</td>
+<td>Conchi</td>
 <td>28</td>
 <td>Valencia</td>
 </tr>
 <tr>
 <th>0</th>
-<td>Sonia</td>
+<td>Carmen</td>
 <td>24</td>
 <td>Madrid</td>
 </tr>
 <tr>
-<th>4</th>
-<td>Nieves</td>
-<td>16</td>
-<td>Madrid</td>
-</tr>
-<tr>
-<th>5</th>
-<td>Carlitos</td>
+<th>3</th>
+<td>Sonia</td>
 <td>12</td>
 <td>Madrid</td>
 </tr>
@@ -8853,7 +8575,7 @@ Name: Edad, dtype: int64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Crear-nuevas-columnas">1.7 Crear nuevas columnas<a class="anchor-link" href="#Crear-nuevas-columnas">¶</a></h2>
+<h2 id="Crear-nuevas-columnas">1.5 Crear nuevas columnas<a class="anchor-link" href="#Crear-nuevas-columnas">¶</a></h2>
 </div>
 </div>
 </div>
@@ -8914,42 +8636,28 @@ Name: Edad, dtype: int64</pre>
 <tbody>
 <tr>
 <th>0</th>
-<td>Sonia</td>
+<td>Carmen</td>
 <td>24</td>
 <td>Madrid</td>
 <td>True</td>
 </tr>
 <tr>
 <th>1</th>
-<td>Carmen</td>
+<td>José</td>
 <td>31</td>
 <td>Sevilla</td>
 <td>True</td>
 </tr>
 <tr>
 <th>2</th>
-<td>Marta</td>
+<td>Conchi</td>
 <td>28</td>
 <td>Valencia</td>
 <td>True</td>
 </tr>
 <tr>
 <th>3</th>
-<td>Jose</td>
-<td>40</td>
-<td>Segovia</td>
-<td>True</td>
-</tr>
-<tr>
-<th>4</th>
-<td>Nieves</td>
-<td>16</td>
-<td>Madrid</td>
-<td>False</td>
-</tr>
-<tr>
-<th>5</th>
-<td>Carlitos</td>
+<td>Sonia</td>
 <td>12</td>
 <td>Madrid</td>
 <td>False</td>
@@ -8967,7 +8675,7 @@ Name: Edad, dtype: int64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Renombrar-columnas">1.8 Renombrar columnas<a class="anchor-link" href="#Renombrar-columnas">¶</a></h2>
+<h2 id="Renombrar-columnas">1.6 Renombrar columnas<a class="anchor-link" href="#Renombrar-columnas">¶</a></h2>
 </div>
 </div>
 </div>
@@ -9018,42 +8726,28 @@ Name: Edad, dtype: int64</pre>
 <tbody>
 <tr>
 <th>0</th>
-<td>Sonia</td>
+<td>Carmen</td>
 <td>24</td>
 <td>Madrid</td>
 <td>True</td>
 </tr>
 <tr>
 <th>1</th>
-<td>Carmen</td>
+<td>José</td>
 <td>31</td>
 <td>Sevilla</td>
 <td>True</td>
 </tr>
 <tr>
 <th>2</th>
-<td>Marta</td>
+<td>Conchi</td>
 <td>28</td>
 <td>Valencia</td>
 <td>True</td>
 </tr>
 <tr>
 <th>3</th>
-<td>Jose</td>
-<td>40</td>
-<td>Segovia</td>
-<td>True</td>
-</tr>
-<tr>
-<th>4</th>
-<td>Nieves</td>
-<td>16</td>
-<td>Madrid</td>
-<td>False</td>
-</tr>
-<tr>
-<th>5</th>
-<td>Carlitos</td>
+<td>Sonia</td>
 <td>12</td>
 <td>Madrid</td>
 <td>False</td>
@@ -9071,7 +8765,7 @@ Name: Edad, dtype: int64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Seleccionar-ciertas-columnas">1.9 Seleccionar ciertas columnas<a class="anchor-link" href="#Seleccionar-ciertas-columnas">¶</a></h2>
+<h2 id="Seleccionar-ciertas-columnas">1.7 Seleccionar ciertas columnas<a class="anchor-link" href="#Seleccionar-ciertas-columnas">¶</a></h2>
 </div>
 </div>
 </div>
@@ -9082,8 +8776,8 @@ Name: Edad, dtype: int64</pre>
 <div class="jp-InputArea jp-Cell-inputArea">
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">df_1</span> <span class="o">=</span> <span class="n">df</span><span class="p">[[</span><span class="s2">"Nombre"</span><span class="p">,</span><span class="s2">"Edad"</span><span class="p">]]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-<span class="n">df_1</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">df_Nombre_Edad</span> <span class="o">=</span> <span class="n">df</span><span class="p">[[</span><span class="s2">"Nombre"</span><span class="p">,</span><span class="s2">"Edad"</span><span class="p">]]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">df_Nombre_Edad</span>
 </pre></div>
 </div>
 </div>
@@ -9120,32 +8814,22 @@ Name: Edad, dtype: int64</pre>
 <tbody>
 <tr>
 <th>0</th>
-<td>Sonia</td>
+<td>Carmen</td>
 <td>24</td>
 </tr>
 <tr>
 <th>1</th>
-<td>Carmen</td>
+<td>José</td>
 <td>31</td>
 </tr>
 <tr>
 <th>2</th>
-<td>Marta</td>
+<td>Conchi</td>
 <td>28</td>
 </tr>
 <tr>
 <th>3</th>
-<td>Jose</td>
-<td>40</td>
-</tr>
-<tr>
-<th>4</th>
-<td>Nieves</td>
-<td>16</td>
-</tr>
-<tr>
-<th>5</th>
-<td>Carlitos</td>
+<td>Sonia</td>
 <td>12</td>
 </tr>
 </tbody>
@@ -9155,180 +8839,15 @@ Name: Edad, dtype: int64</pre>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=c640100b-ffe3-4daa-b72f-76e45a0681d9">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c640100b-ffe3-4daa-b72f-76e45a0681d9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">df_2</span> <span class="o">=</span> <span class="n">df</span><span class="p">[(</span><span class="n">df</span><span class="p">[</span><span class="s2">"Población"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"Madrid"</span><span class="p">)]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b4ec19c0-c768-4fec-8246-df98e307dbb4">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Operaciones-sobre-una-columna-num%C3%A9rica">1.10 Operaciones sobre una columna numérica<a class="anchor-link" href="#Operaciones-sobre-una-columna-num%C3%A9rica">¶</a></h2><p>A continuación ponemos una muestra, para más detalle se puede consultar la documentación de Python (<a href="https://docs.python.org/es/3.14/builtins/functions.html">https://docs.python.org/es/3.14/builtins/functions.html</a>).</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=eab652e3-0137-45e6-80f1-690d69c6ba6b">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">df</span><span class="p">[</span><span class="s2">"Edad"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>np.float64(25.166666666666668)</pre>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ec7bd0b9-3ec1-4300-bee4-0875153dfa63">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">df</span><span class="p">[</span><span class="s2">"Edad"</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>np.int64(40)</pre>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d4049eb0-c544-4083-b136-1ef0eacb3a6c">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">df</span><span class="p">[</span><span class="s2">"Edad"</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">()</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>np.int64(12)</pre>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=396c2995-6f4d-4ab5-b91a-4b89320ef6fe">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">df</span><span class="p">[</span><span class="s2">"Edad"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>np.int64(151)</pre>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=73bada04-fafc-4d9d-83ee-4ca6436c24ce">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Agrupar">1.11 Agrupar<a class="anchor-link" href="#Agrupar">¶</a></h2><p>En un DataFrame, <code>groupby</code> sirve para agrupar las filas que tienen un mismo valor en una columna y después realizar alguna operación sobre cada grupo. Por ejmplo, podemos agrupar por población. Es decir, <code>groupby</code> divide el DataFrame en grupos según los valores de una o varias columnas y permite aplicar una operación a cada grupo.</p>
-<div class="highlight"><pre><span></span><span class="c1"># Sintáxis general</span>
-<span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"columna"</span><span class="p">)[</span><span class="s2">"columna_a_analizar"</span><span class="p">]</span><span class="o">.</span><span class="n">operación</span><span class="p">()</span>
-</pre></div>
-<div class="highlight"><pre><span></span><span class="c1"># Ejemplo</span>
-<span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"Población"</span><span class="p">)</span>
-</pre></div>
-<p>Esto crea los grupos, pero todavía no vemos un resultado útil. Tenemos que decir qué queremos hacer con cada grupo.
-Por ejemplo, queremos calcular la media edad.</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=83a7c7d8-2302-43b5-ab66-982020cb939f">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"Población"</span><span class="p">)[</span><span class="s2">"Edad"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>Población
-Madrid      17.333333
-Segovia     40.000000
-Sevilla     31.000000
-Valencia    28.000000
-Name: Edad, dtype: float64</pre>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=02db809f-ca49-457b-869f-481cade29c3c">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">df</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">df_Madrid</span> <span class="o">=</span> <span class="n">df</span><span class="p">[(</span><span class="n">df</span><span class="p">[</span><span class="s2">"Población"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"Madrid"</span><span class="p">)]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">df_Madrid</span>
 </pre></div>
 </div>
 </div>
@@ -9367,42 +8886,14 @@ Name: Edad, dtype: float64</pre>
 <tbody>
 <tr>
 <th>0</th>
-<td>Sonia</td>
+<td>Carmen</td>
 <td>24</td>
 <td>Madrid</td>
 <td>True</td>
 </tr>
 <tr>
-<th>1</th>
-<td>Carmen</td>
-<td>31</td>
-<td>Sevilla</td>
-<td>True</td>
-</tr>
-<tr>
-<th>2</th>
-<td>Marta</td>
-<td>28</td>
-<td>Valencia</td>
-<td>True</td>
-</tr>
-<tr>
 <th>3</th>
-<td>Jose</td>
-<td>40</td>
-<td>Segovia</td>
-<td>True</td>
-</tr>
-<tr>
-<th>4</th>
-<td>Nieves</td>
-<td>16</td>
-<td>Madrid</td>
-<td>False</td>
-</tr>
-<tr>
-<th>5</th>
-<td>Carlitos</td>
+<td>Sonia</td>
 <td>12</td>
 <td>Madrid</td>
 <td>False</td>
@@ -9415,23 +8906,29 @@ Name: Edad, dtype: float64</pre>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7a36723d-d453-4075-a3f2-f1a1d2bba71c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=73bada04-fafc-4d9d-83ee-4ca6436c24ce">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Podemos calcular varias operaciones</p>
+<h2 id="Agrupar">1.8 Agrupar<a class="anchor-link" href="#Agrupar">¶</a></h2><p>En un DataFrame, <code>groupby</code> sirve para agrupar las filas que tienen un mismo valor en una columna y después realizar alguna operación sobre cada grupo. Por ejmplo, podemos agrupar por población. Es decir, <code>groupby</code> divide el DataFrame en grupos según los valores de una o varias columnas y permite aplicar una operación a cada grupo.</p>
+<div class="highlight"><pre><span></span><span class="c1"># Sintáxis general</span>
+<span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"columna"</span><span class="p">)[</span><span class="s2">"columna_a_analizar"</span><span class="p">]</span><span class="o">.</span><span class="n">operación</span><span class="p">()</span>
+</pre></div>
+<p>Esto crea los grupos, pero todavía no vemos un resultado útil. Tenemos que decir qué queremos hacer con cada grupo.
+Por ejemplo, queremos calcular la media edad.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f74a8572-6667-4c8c-832b-d3483bf849ca">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=83a7c7d8-2302-43b5-ab66-982020cb939f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"Población"</span><span class="p">)[</span><span class="s2">"Edad"</span><span class="p">]</span><span class="o">.</span><span class="n">agg</span><span class="p">([</span><span class="s2">"count"</span><span class="p">,</span> <span class="s2">"mean"</span><span class="p">,</span> <span class="s2">"min"</span><span class="p">,</span> <span class="s2">"max"</span><span class="p">])</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">df_groupby_pob</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"Población"</span><span class="p">)[</span><span class="s2">"Edad"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="n">df_groupby_pob</span>
 </pre></div>
 </div>
 </div>
@@ -9442,70 +8939,12 @@ Name: Edad, dtype: float64</pre>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
-<div>
-<style scoped="">
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-
-    .dataframe thead th {
-        text-align: right;
-    }
-</style>
-<table border="1" class="dataframe">
-<thead>
-<tr style="text-align: right;">
-<th></th>
-<th>count</th>
-<th>mean</th>
-<th>min</th>
-<th>max</th>
-</tr>
-<tr>
-<th>Población</th>
-<th></th>
-<th></th>
-<th></th>
-<th></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<th>Madrid</th>
-<td>3</td>
-<td>17.333333</td>
-<td>12</td>
-<td>24</td>
-</tr>
-<tr>
-<th>Segovia</th>
-<td>1</td>
-<td>40.000000</td>
-<td>40</td>
-<td>40</td>
-</tr>
-<tr>
-<th>Sevilla</th>
-<td>1</td>
-<td>31.000000</td>
-<td>31</td>
-<td>31</td>
-</tr>
-<tr>
-<th>Valencia</th>
-<td>1</td>
-<td>28.000000</td>
-<td>28</td>
-<td>28</td>
-</tr>
-</tbody>
-</table>
-</div>
+<div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
+<pre>Población
+Madrid      18.0
+Sevilla     31.0
+Valencia    28.0
+Name: Edad, dtype: float64</pre>
 </div>
 </div>
 </div>
@@ -9540,147 +8979,10 @@ Name: Edad, dtype: float64</pre>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
 <pre>Población
-Madrid      3
-Segovia     1
+Madrid      2
 Sevilla     1
 Valencia    1
 Name: Nombre, dtype: int64</pre>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=73301d6b-1d48-47fb-986d-86923af5299d">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Guardar-datos">1.12 Guardar datos<a class="anchor-link" href="#Guardar-datos">¶</a></h2>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=20865527-fd5b-4e26-b802-326b34b8e52e">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Guardar como CSV:</span>
-<span class="c1"># index=False le dice a Pandas que no guarde el índice del DataFrame como una columna adicional en el CSV.</span>
-
-<span class="n">df</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="s2">"./Data/nuevo.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>  
-
-<span class="c1"># Guardar como Excel:</span>
-
-<span class="n">df</span><span class="o">.</span><span class="n">to_excel</span><span class="p">(</span><span class="s2">"./Data/nuevo.xlsx"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=88c3372c-21de-49d4-bb4a-227f1cf5add4">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">df</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
-<div>
-<style scoped="">
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-
-    .dataframe thead th {
-        text-align: right;
-    }
-</style>
-<table border="1" class="dataframe">
-<thead>
-<tr style="text-align: right;">
-<th></th>
-<th>Nombre</th>
-<th>Edad</th>
-<th>Población</th>
-<th>Menor_edad</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<th>0</th>
-<td>Sonia</td>
-<td>24</td>
-<td>Madrid</td>
-<td>True</td>
-</tr>
-<tr>
-<th>1</th>
-<td>Carmen</td>
-<td>31</td>
-<td>Sevilla</td>
-<td>True</td>
-</tr>
-<tr>
-<th>2</th>
-<td>Marta</td>
-<td>28</td>
-<td>Valencia</td>
-<td>True</td>
-</tr>
-<tr>
-<th>3</th>
-<td>Jose</td>
-<td>40</td>
-<td>Segovia</td>
-<td>True</td>
-</tr>
-<tr>
-<th>4</th>
-<td>Nieves</td>
-<td>16</td>
-<td>Madrid</td>
-<td>False</td>
-</tr>
-<tr>
-<th>5</th>
-<td>Carlitos</td>
-<td>12</td>
-<td>Madrid</td>
-<td>False</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=e0d2808e-1392-48ff-a1d5-f93bc0305138">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span> 
-</pre></div>
 </div>
 </div>
 </div>
