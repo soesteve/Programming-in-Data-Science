@@ -17,6 +17,16 @@ celdas_corregidas = 0
 
 
 
+### Ojo con la ruta
+
+
+# for archivo in CARPETA.rglob("*.ipynb"):  todos los ntebooks
+# for archivo in CARPETA.rglob("FS.ipynb"): uno concreto
+
+
+
+
+
 
 def anadir_indice_numerado(html_path):
     with open(html_path, "r", encoding="utf-8") as f:
