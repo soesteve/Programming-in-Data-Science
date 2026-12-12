@@ -1,0 +1,100 @@
+## Aparcamientos de Madrid
+
+
+## Pregunta
+
+En la carga haces
+
+```python
+def leer_csv_bytes(contenido):
+    errores = []
+    for encoding in ('utf-8-sig', 'cp1252', 'latin1'):
+        for sep in (';', ',', '\t'):
+            try:
+                tabla = pd.read_csv(io.BytesIO(contenido), sep=sep, encoding=encoding, dtype=str,
+                                    on_bad_lines='skip', engine='python')
+                if tabla.shape[1] >= 8:
+                    return tabla
+            except Exception as exc:
+                errores.append(str(exc))
+    raise ValueError('No se pudo interpretar el CSV. Revisa el separador y la codificación.')
+```
+
+Preguntar por la carga de datos 
+
+Preguntar por el uso de expresiones regulares para limpiar los datos
+
+Pregunta 
+
+qué hace 
+
+cobertura = df.groupby('anio')['mes'].nunique()
+completos = cobertura[cobertura.eq(12)].index.tolist()
+
+Realiza tres operaciones:
+1. groupby('anio'): agrupa los datos por año.
+2. ['mes']: selecciona la columna de los meses.
+3. .nunique(): cuenta cuántos meses diferentes hay en cada año.
+Por ejemplo, imaginemos este DataFrame:
+anio	mes
+2022	1
+2022	2
+2022	3
+2023	1
+2023	2
+2023	3
+2023	4
+
+El resultado de cobertura sería:
+anio (índice)	mes (nunique)
+2022	3
+2023	4
+
+Es decir:
+- 2022 tiene 3 meses diferentes.
+- 2023 tiene 4 meses diferentes.
+Importante: nunique() cuenta meses distintos, no filas. Si un mes aparece 20 veces, solamente cuenta como un mes.
+
+2. Segunda línea
+completos = cobertura[cobertura.eq(12)].index.tolist()
+
+
+
+Vamos a descomponerla:
+
+a) cobertura.eq(12)
+
+Comprueba qué años tienen exactamente 12 meses diferentes.
+
+eq() significa equal (igual).
+
+Resultado:
+anio	cobertura.eq(12)
+2022	False
+2023	False
+
+En nuestro ejemplo, ninguno tiene 12 meses.
+
+b) cobertura[cobertura.eq(12)]
+
+Selecciona solamente los años que cumplen la condición.
+
+c) .index
+
+Obtiene los años, que son el índice de la serie.
+
+d) .tolist()
+
+Convierte esos años en una lista de Python.
+
+Por ejemplo, si los años 2021 y 2022 tienen los 12 meses:
+
+Resumen de las operaciones
+Código	¿Qué hace?
+groupby('anio')	Agrupa por año.
+['mes']	Selecciona la columna mes.
+nunique()	Cuenta los meses diferentes.
+eq(12)	Comprueba si hay 12 meses.
+[...]	Filtra los años que cumplen la condición.
+index	Obtiene los años.
+tolist()	Convierte el resultado en una lista.
